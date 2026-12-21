@@ -3,8 +3,17 @@
 建议导入名为 `codec_cbor`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_item(input, options) -> Result
-cbor_diagnostic(error) -> Diagnostic
+read_item(s: const u8[:], at: i64, out: Value&) -> bool
+write_head(major: i64, x: i64, out: u8[>..]&) -> bool
+write_uint(x: i64, out: u8[>..]&) -> bool
+write_int(x: i64, out: u8[>..]&) -> bool
+write_null(out: u8[>..]&) -> bool
+write_bool(v: bool, out: u8[>..]&) -> bool
+write_bytes(s: const u8[:], out: u8[>..]&) -> bool
+write_text(s: const u8[:], out: u8[>..]&) -> bool
+write_array_header(len: i64, out: u8[>..]&) -> bool
+write_map_header(len: i64, out: u8[>..]&) -> bool
+cbor_diagnostic(at: i64) -> u8[>..]
 ```
 
 | 契约 | 含义 |

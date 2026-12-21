@@ -2,6 +2,14 @@
 
 All notable changes to `k-codec-cbor` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `write_head`, `write_int`, `write_null`, `write_bool`, `write_bytes`, `write_text`, `write_array_header`, and `write_map_header` encoders.
+
+### Changed
+- Unrolled width decoding in `read_item` with `MAJOR_KIND` lookup table and unrolled header encoding in `write_head`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
