@@ -2,7 +2,14 @@
   "scope": "按偏移解码无符号 32 位整数、短负数、字符串、字节、空值、布尔及容器头。kind 0 至 6 对应整数、文本、字节、数组、映射、空值和布尔。容器由调用方继续遍历，未验证 UTF-8。",
   "domain": "双字节整数固定标记的 64 种高低字节组合及截断。",
   "mutant": [
-    "    for j in width { n = n * 256 + s[p] as i64; p += 1; }",
-    "    for j in width { n = n * 255 + s[p] as i64; p += 1; }"
-  ]
+    "n = ((s[p] as i64) << 8) | s[p + 1];",
+    "n = ((s[p] as i64) << 7) | s[p + 1];"
+  ],
+  "verifiedBounds": {
+    "full": 225,
+    "prefix": 224,
+    "previousFull": 192,
+    "previousSource": "e8df7848936c131ea5adc4aabfe25b17da231c2f",
+    "preservedRowsSha256": "5319a862749a8b82b0a9273b2fc929d01b1e2aed37604b5cfb2d91e4e6f4a546"
+  }
 }
