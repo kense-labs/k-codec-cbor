@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `e8df7848936c131ea5adc4aabfe25b17da231c2f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `f599b5e03793de03e4cca0cbc10f835f595691c4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为按偏移解码无符号 32 位整数、短负数、字符串、字节、空值、布尔及容器头。kind 0 至 6 对应整数、文本、字节、数组、映射、空值和布尔。容器由调用方继续遍历，未验证 UTF-8。
-- [独立判据及枚举](model.k) 生成 192 个观察值，期望为真的有 64 个，为假的有 128 个。
+- [独立判据及枚举](model.k) 生成 225 个观察值，期望为真的有 97 个，为假的有 128 个。
 - 输入边界为双字节整数固定标记的 64 种高低字节组合及截断。
-- 契约文件 SHA-256 为 `e729309578a85edd109bf44bdf20c6a7b6576dcbc7b4dfa8a658812c801eacc7`。
+- 契约文件 SHA-256 为 `8e2905d7e2b9c05e7464c4a5e4b271c5f32af778f1c6e615f9dd289812ce8315`。
 
 ## 结果
 
 ```text
-states: 383 generated, 192 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=191 Evaluate=191
+states: 449 generated, 225 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=224 Evaluate=224
 VERDICT: PASS
-states: 385 generated, 193 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=192 Evaluate=192
+states: 451 generated, 226 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=225 Evaluate=225
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    for j in width { n = n * 256 + s[p] as i64; p += 1; }` 改为 `    for j in width { n = n * 255 + s[p] as i64; p += 1; }` 后，第 128 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `n = ((s[p] as i64) << 8) | s[p + 1];` 改为 `n = ((s[p] as i64) << 7) | s[p + 1];` 后，第 128 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
